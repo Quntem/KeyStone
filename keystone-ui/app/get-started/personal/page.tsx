@@ -8,6 +8,7 @@ import { useEmailExists, useDomainExists, useTenantExists } from "@/lib/auth";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import isEmail from "is-email";
 import { createDomain } from "@/lib/admin";
+import { buildSignInUrl } from "@/lib/signin-url";
 
 export default function GetStartedPage() {
     const [email, setEmail] = useState("");
@@ -57,8 +58,8 @@ export default function GetStartedPage() {
                         body: JSON.stringify({ email, password, name })
                     }).then(res => {
                         return res.json();
-                    }).then(async data => {
-                        window.location.href = "/account";
+                    }).then(() => {
+                        window.location.href = buildSignInUrl(process.env.NEXT_PUBLIC_API_URL, window.location.origin + "/account");
                     });
                 }}><KeyRoundIcon size={20} /> Get Started</Button>
             </CardFooter>
