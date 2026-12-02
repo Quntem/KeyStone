@@ -152,7 +152,7 @@
         </button>
         <br>
         <div class="desc" style="margin-bottom: 0px;">Don't have an account? <a
-                href="https://keystone.qplus.cloud/get-started/personal">Sign Up</a>
+                href="https://keystone.qplus.cloud/get-started/personal" id="signuplink">Sign Up</a>
         </div>
     </form>
     <div class="logo">
@@ -163,7 +163,14 @@
     <script>
         var searchparams = new URLSearchParams(window.location.search);
         document.getElementById("redirectTo").value = searchparams.get("redirectTo");
-        if (searchparams.get("infinitesession").toLowerCase() == "true") {
+        var signUpLink = document.getElementById("signuplink");
+        var redirectTo = searchparams.get("redirectTo");
+        if (redirectTo) {
+            var signUpUrl = new URL(signUpLink.href);
+            signUpUrl.searchParams.set("redirectTo", redirectTo);
+            signUpLink.href = signUpUrl.toString();
+        }
+        if ((searchparams.get("infinitesession") || "").toLowerCase() == "true") {
             document.getElementById("infinitesession").checked = true;
         }
     </script>

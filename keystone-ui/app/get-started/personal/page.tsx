@@ -8,6 +8,7 @@ import { useEmailExists, useDomainExists, useTenantExists } from "@/lib/auth";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import isEmail from "is-email";
 import { createDomain } from "@/lib/admin";
+import { buildSignInUrl } from "@/lib/signin-url";
 
 export default function GetStartedPage() {
     const [email, setEmail] = useState("");
@@ -50,6 +51,7 @@ export default function GetStartedPage() {
                 <Button disabled={!name || !email || !password || !isEmail(email) || emailExists} onClick={() => {
                     fetch(process.env.NEXT_PUBLIC_API_URL + "/auth/setuppersonal", {
                         method: "POST",
+                        credentials: "include",
                         headers: {
                             "Content-Type": "application/json",
                             "Accept": "application/json",
@@ -57,8 +59,9 @@ export default function GetStartedPage() {
                         body: JSON.stringify({ email, password, name })
                     }).then(res => {
                         return res.json();
-                    }).then(async data => {
-                        window.location.href = "/account";
+                    }).then(() => {
+                        const redirectTo = new URLSearchParams(window.location.search).get("redirectTo") || window.location.origin + "/account";
+                        window.location.href = buildSignInUrl(process.env.NEXT_PUBLIC_API_URL, redirectTo);
                     });
                 }}><KeyRoundIcon size={20} /> Get Started</Button>
             </CardFooter>
