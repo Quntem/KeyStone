@@ -51,6 +51,7 @@ export default function GetStartedPage() {
                 <Button disabled={!name || !email || !password || !isEmail(email) || emailExists} onClick={() => {
                     fetch(process.env.NEXT_PUBLIC_API_URL + "/auth/setuppersonal", {
                         method: "POST",
+                        credentials: "include",
                         headers: {
                             "Content-Type": "application/json",
                             "Accept": "application/json",

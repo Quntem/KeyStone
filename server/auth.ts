@@ -285,7 +285,7 @@ router.post("/setupteam", express.json(), async (req: any, res: any) => {
     res.json({ success: true });
 })
 
-router.post("/setuppersonal", express.json(), createPersonalSignupHandler({ createUser, personalUsernameFromEmail }));
+router.post("/setuppersonal", express.json(), createPersonalSignupHandler({ createUser, personalUsernameFromEmail, sessionCookieOptions }));
 
 router.get("/emailexists", async (req: any, res: any) => {
     var user = await getUserIdByEmail({ email: req.query.email });
