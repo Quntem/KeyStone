@@ -60,7 +60,8 @@ export default function GetStartedPage() {
                     }).then(res => {
                         return res.json();
                     }).then(() => {
-                        window.location.href = buildSignInUrl(process.env.NEXT_PUBLIC_API_URL, window.location.origin + "/account");
+                        const redirectTo = new URLSearchParams(window.location.search).get("redirectTo") || window.location.origin + "/account";
+                        window.location.href = buildSignInUrl(process.env.NEXT_PUBLIC_API_URL, redirectTo);
                     });
                 }}><KeyRoundIcon size={20} /> Get Started</Button>
             </CardFooter>
